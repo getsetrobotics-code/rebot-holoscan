@@ -10,13 +10,16 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import time
 
 import motorbridge
 import yaml
 from motorbridge import Controller, Motor
 
-CFG = "/home/dexstro/ReBot_Arm_DigitalTwin_DM/reBotArm_ros2_DM/third_party/reBotArm_control_py/config/rebotarm_dm.yaml"
+# motor config from your clone of ReBot_Arm_DigitalTwin_DM; override with REBOT_DM_CONFIG=/your/path/rebotarm_dm.yaml
+CFG = os.environ.get("REBOT_DM_CONFIG",
+                     "/path/to/ReBot_Arm_DigitalTwin_DM/reBotArm_ros2_DM/third_party/reBotArm_control_py/config/rebotarm_dm.yaml")
 STATUS = {0: "disabled", 1: "ENABLED", 8: "over-voltage", 9: "under-voltage", 10: "over-current",
           11: "MOS over-temp", 12: "rotor over-temp", 13: "comm lost", 14: "overload"}
 

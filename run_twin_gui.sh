@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Isaac Sim reBot twin on the dexstro monitor
+# Isaac Sim reBot twin on the robot computer's monitor
 source ~/rebot-holoscan/env.sh
 export DISPLAY=:1 XAUTHORITY=/run/user/1000/gdm/Xauthority
 cd ~/rebot-holoscan

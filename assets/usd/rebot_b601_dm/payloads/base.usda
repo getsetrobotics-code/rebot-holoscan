@@ -4,7 +4,7 @@
         string creator = "URDF USD Converter v0.3.2"
     }
     defaultPrim = "ReBot_Arm_DM"
-    doc = """Generated from Composed Stage of root layer /home/dexstro/rebot-holoscan/assets/usd/rebot_b601_dm/.asset-transformer-6x1qlktq/payloads/base.usd
+    doc = """Generated from Composed Stage of root layer <repo>/assets/usd/rebot_b601_dm/.asset-transformer-6x1qlktq/payloads/base.usd
 """
     endTimeCode = 1000000
     kilogramsPerUnit = 1

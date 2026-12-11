@@ -1,4 +1,4 @@
-# reBot B601-DM + Isaac Sim twin on NVIDIA Holoscan (dexstro / GB10)
+# reBot B601-DM + Isaac Sim twin on NVIDIA Holoscan (DGX Spark / GB10)
 
 Status as of 2026-11-22. Next session: connect the real arm.
 
@@ -58,7 +58,7 @@ windows bigger than 1024x768 get squashed by GNOME on the 1080p monitor.
 
 ## Next steps (real arm)
 
-1. Plug the B601-DM USB-CAN into dexstro, power the arm, workspace clear.
+1. Plug the B601-DM USB-CAN into the GB10, power the arm, workspace clear.
 2. Read-only check: all 7 Damiao motors answer, read positions (no enable).
 3. Compare real joint angles with the sim at the same pose (directions, zero offsets).
 4. Add `RealArmOp` next to `SimOp`: same limits, lower speed cap, slow start-up move to the leader pose.
@@ -190,7 +190,7 @@ TODO next session (before any live run):
 
 ## 2026-11-24 01:45 - SmolVLA trained on zeux; Holoscan vs plain-loop videos
 - SmolVLA: fine-tuned lerobot/smolvla_base on zeux (RTX PRO 6000, ~/smolvla-train, batch 32, 20k steps, GPU guard 88/82 C).
-  Copied to train/smolvla_zeux/{010000,020000}. dexstro had overheated (SoC 96-97 C) and powered off at 23:12 during the first attempt.
+  Copied to train/smolvla_zeux/{010000,020000}. The GB10 had overheated (SoC 96-97 C) and powered off at 23:12 during the first attempt.
 - Replay ep13 (training data): SmolVLA 20k mean 0.6-0.7 cm (ACT 1.3 cm). SmolVLA chunk inference ~580 ms on the GB10.
 - Videos in videos/{act_final,smolvla_final}: compare_twin.mp4 (twin camera), compare_overlay.mp4 (camera + plan + timings),
   compare_screen.mp4; left = Holoscan pipeline, right = plain Python loop; wall-clock (stalls show as frozen frames).
@@ -204,4 +204,4 @@ TODO next session (before any live run):
   3 and 4 closed on nothing; the policy tends to go to the familiar spot first (15 episodes, positions clustered).
 - Holoscan: 60 Hz arm loop largest gap 26-31 ms in every run despite ~580 ms SmolVLA chunk inference; no faults.
 - Next: collect ~50+ scripted episodes spread over the whole green zone (edges included), retrain SmolVLA on zeux (~1 h).
-- Display: after the 23:12 power-off dexstro came up at 1024x768 (monitor EDID not read); fixed with xrandr --output HDMI-0 --mode 1920x1080.
+- Display: after the 23:12 power-off the GB10 came up at 1024x768 (monitor EDID not read); fixed with xrandr --output HDMI-0 --mode 1920x1080.

@@ -1,6 +1,6 @@
 """Isaac Sim 6 twin of the reBot B601-DM, driven by the Holoscan teleop app over ZMQ.
 
-Run (on dexstro's monitor):
+Run (on the robot computer's monitor):
     source ~/rebot-holoscan/env.sh
     DISPLAY=:1 sim_py sim/rebot_twin_gui.py            # GUI
     sim_py sim/rebot_twin_gui.py --headless            # no window

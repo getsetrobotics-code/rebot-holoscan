@@ -1,4 +1,4 @@
-"""Thermal guard for long GPU jobs on the GB10 (dexstro powered off at SoC 96-97 C on 2026-11-23).
+"""Thermal guard for long GPU jobs on the GB10 (the GB10 powered off at SoC 96-97 C on 2026-11-23).
 
 Every 2 s reads the hottest thermal zone (SoC) and the GPU temperature. Above PAUSE thresholds it freezes the job's
 whole process group (SIGSTOP: nothing is lost, the GPU goes idle and cools); below RESUME thresholds it continues
